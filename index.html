@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quppa Collection | Premium Gallery</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;800&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --gold-primary: #D4AF37;
+            --gold-light: #F4E8C1;
+            --gold-dark: #AA8C2C;
+            --black-primary: #0a0a0a;
+            --black-secondary: #151515;
+            --black-tertiary: #1a1a1a;
+            --text-white: #ffffff;
+            --text-gray: #888888;
+        }
+
+        body {
+            background-color: var(--black-primary);
+            color: var(--text-white);
+            font-family: 'Cormorant Garamond', serif;
+            overflow-x: hidden;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--black-secondary);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--gold-dark);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--gold-primary);
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.9), transparent);
+            padding: 20px 50px;
+            transition: all 0.4s ease;
+        }
+
+        header.scrolled {
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1800px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-family: 'Cinzel', serif;
+            font-size: 2.2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--gold-primary) 0%, var(--gold-light) 50%, var(--gold-primary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-decoration: none;
+            letter-spacing: 4px;
+            position: relative;
+        }
+
+        .logo::after {
+            content: '✦';
+            position: absolute;
+            right: -30px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1rem;
+            color: var(--gold-primary);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 40px;
+        }
+
+        nav a {
+            font-family: 'Cinzel', serif;
+            color: var(--text-white);
+            text-decoration: none;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            position: relative;
+            padding: 5px 0;
+            transition: color 0.3s ease;
+        }
+
+        nav a::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--gold-primary);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover {
+            color: var(--gold-primary);
+        }
+
+        nav a:hover::before {
+            width: 100%;
+        }
+
+        /* Hero Section with Slideshow */
+        .hero {
+            height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            transition: opacity 1.5s ease-in-out, transform 10s ease;
+            opacity: 0;
+            transform: scale(1.1);
+        }
+
+        .hero-bg.active {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+            padding: 0 20px;
+        }
+
+        .hero-subtitle {
+            font-family: 'Cinzel', serif;
+            font-size: 1rem;
+            letter-spacing: 8px;
+            color: var(--gold-primary);
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 5rem;
+            font-weight: 700;
+            margin-bottom: 30px;
+            line-height: 1.1;
+            background: linear-gradient(to right, #fff 0%, var(--gold-light) 50%, #fff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-description {
+            font-size: 1.3rem;
+            color: rgba(255,255,255,0.9);
+            margin-bottom: 40px;
+            font-weight: 300;
+            letter-spacing: 1px;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 15px 50px;
+            background: transparent;
+            border: 1px solid var(--gold-primary);
+            color: var(--gold-primary);
+            font-family: 'Cinzel', serif;
+            font-size: 0.9rem;
+            letter-spacing: 3px;
+            text-decoration: none;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.4), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .cta-button:hover {
+            background: var(--gold-primary);
+            color: var(--black-primary);
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.3);
+        }
+
+        .cta-button:hover::before {
+            left: 100%;
+        }
+
+        .slideshow-indicators {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 15px;
+            z-index: 3;
+        }
+
+        .indicator {
+            width: 10px;
+            height: 10px;
+            border: 1px solid var(--gold-primary);
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .indicator.active {
+            background: var(--gold-primary);
+            transform: scale(1.3);
+        }
+
+        /* Decorative Elements */
+        .gold-line {
+            width: 1px;
+            height: 100px;
+            background: linear-gradient(to bottom, transparent, var(--gold-primary), transparent);
+            margin: 0 auto;
+        }
+
+        /* Filter Section */
+        .filter-section {
+            padding: 80px 50px 40px;
+            text-align: center;
+            background: var(--black-secondary);
+        }
+
+        .filter-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            color: var(--gold-light);
+        }
+
+        .filter-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .filter-btn {
+            padding: 12px 30px;
+            background: transparent;
+            border: 1px solid #333;
+            color: var(--text-gray);
+            font-family: 'Cinzel', serif;
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            border-color: var(--gold-primary);
+            color: var(--gold-primary);
+            background: rgba(212, 175, 55, 0.1);
+        }
+
+        /* Gallery Grid */
+        .gallery-section {
+            padding: 40px 50px 100px;
+            background: var(--black-secondary);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+            max-width: 1800px;
+            margin: 0 auto;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            aspect-ratio: 4/3;
+            cursor: pointer;
+            background: var(--black-tertiary);
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            transition: all 0.4s ease;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-5px);
+            border-color: var(--gold-primary);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5), 0 0 20px rgba(212, 175, 55, 0.1);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, transparent 50%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 30px;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .gallery-item:hover .overlay {
+            opacity: 1;
+        }
+
+        .item-category {
+            font-family: 'Cinzel', serif;
+            font-size: 0.75rem;
+            letter-spacing: 3px;
+            color: var(--gold-primary);
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .item-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: white;
+            font-weight: 600;
+        }
+
+        .item-number {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-family: 'Cinzel', serif;
+            font-size: 0.8rem;
+            color: var(--gold-primary);
+            background: rgba(0,0,0,0.7);
+            padding: 5px 15px;
+            border: 1px solid var(--gold-primary);
+        }
+
+        .gallery-item {
+            opacity: 0;
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* Lightbox */
+        .lightbox {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.95);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .lightbox.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .lightbox-content {
+            max-width: 90%;
+            max-height: 90%;
+            position: relative;
+        }
+
+        .lightbox-img {
+            max-width: 100%;
+            max-height: 85vh;
+            border: 2px solid var(--gold-primary);
+            box-shadow: 0 0 50px rgba(212, 175, 55, 0.2);
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: -40px;
+            right: 0;
+            color: var(--gold-primary);
+            font-size: 2rem;
+            cursor: pointer;
+            font-family: 'Cinzel', serif;
+            transition: transform 0.3s ease;
+        }
+
+        .lightbox-close:hover {
+            transform: rotate(90deg);
+        }
+
+        .lightbox-caption {
+            text-align: center;
+            margin-top: 20px;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            color: var(--gold-light);
+        }
+
+        .lightbox-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 3rem;
+            color: var(--gold-primary);
+            cursor: pointer;
+            padding: 20px;
+            transition: all 0.3s ease;
+            font-family: 'Cinzel', serif;
+        }
+
+        .lightbox-nav:hover {
+            color: white;
+            text-shadow: 0 0 20px var(--gold-primary);
+        }
+
+        .prev { left: 20px; }
+        .next { right: 20px; }
+
+        /* Footer */
+        footer {
+            background: var(--black-primary);
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
+            padding: 60px 50px;
+            text-align: center;
+        }
+
+        .footer-logo {
+            font-family: 'Cinzel', serif;
+            font-size: 2rem;
+            color: var(--gold-primary);
+            margin-bottom: 20px;
+            letter-spacing: 4px;
+        }
+
+        .footer-text {
+            color: var(--text-gray);
+            font-size: 1rem;
+            letter-spacing: 1px;
+            margin-bottom: 30px;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .social-links a {
+            color: var(--gold-dark);
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            font-family: 'Cinzel', serif;
+            letter-spacing: 2px;
+            position: relative;
+            padding: 10px 20px;
+            border: 1px solid transparent;
+        }
+
+        .social-links a:hover {
+            color: var(--gold-primary);
+            border-color: var(--gold-primary);
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.2);
+        }
+
+        .social-links a::before {
+            content: '◆ ';
+            color: var(--gold-primary);
+            margin-right: 8px;
+        }
+
+        .copyright {
+            font-family: 'Cinzel', serif;
+            font-size: 0.8rem;
+            color: #555;
+            letter-spacing: 2px;
+            margin-top: 20px;
+        }
+
+        /* Contact Info */
+        .contact-info {
+            margin-top: 30px;
+            padding-top: 30px;
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .contact-item {
+            display: inline-block;
+            margin: 0 20px;
+            color: var(--text-gray);
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.1rem;
+        }
+
+        .contact-item span {
+            color: var(--gold-primary);
+            font-weight: 600;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-title { font-size: 3rem; }
+            .gallery-grid { grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); }
+            nav ul { display: none; }
+            .filter-section, .gallery-section { padding-left: 20px; padding-right: 20px; }
+            .social-links { flex-direction: column; gap: 15px; }
+        }
+
+        /* Custom Cursor */
+        .cursor {
+            width: 20px;
+            height: 20px;
+            border: 1px solid var(--gold-primary);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            transition: transform 0.1s ease;
+            mix-blend-mode: difference;
+        }
+
+        .cursor-follower {
+            width: 40px;
+            height: 40px;
+            background: rgba(212, 175, 55, 0.1);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9998;
+            transition: transform 0.3s ease;
+        }
+
+        @media (pointer: coarse) {
+            .cursor, .cursor-follower { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Custom Cursor -->
+    <div class="cursor"></div>
+    <div class="cursor-follower"></div>
+
+    <!-- Header -->
+    <header id="header">
+        <div class="nav-container">
+            <a href="#" class="logo">QUPPA COLLECTION</a>
+            <nav>
+                <ul>
+                    <li><a href="#home">Beranda</a></li>
+                    <li><a href="#gallery">Galeri</a></li>
+                    <li><a href="#about">Tentang</a></li>
+                    <li><a href="#contact">Kontak</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section dengan Background Slideshow -->
+    <section class="hero" id="home">
+        <!-- Background Images -->
+        <div class="hero-bg active" style="background-image: url('https://images.unsplash.com/photo-1544636331-e26879cd4d9b?q=80&w=2000&auto=format&fit=crop');"></div>
+        <div class="hero-bg" style="background-image: url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?q=80&w=2000&auto=format&fit=crop');"></div>
+        <div class="hero-bg" style="background-image: url('https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?q=80&w=2000&auto=format&fit=crop');"></div>
+        <div class="hero-bg" style="background-image: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=2000&auto=format&fit=crop');"></div>
+        <div class="hero-bg" style="background-image: url('https://images.unsplash.com/photo-1549490349-8643362247b5?q=80&w=2000&auto=format&fit=crop');"></div>
+        <div class="hero-bg" style="background-image: url('https://images.unsplash.com/photo-1474511320723-9a56873571b7?q=80&w=2000&auto=format&fit=crop');"></div>
+        <div class="hero-bg" style="background-image: url('https://images.unsplash.com/photo-1462331940025-496dfbfc7564?q=80&w=2000&auto=format&fit=crop');"></div>
+        
+        <div class="hero-overlay"></div>
+        
+        <div class="hero-content">
+            <div class="hero-subtitle">✦ Premium Gallery ✦</div>
+            <h1 class="hero-title">Quppa Collection</h1>
+            <p class="hero-description">
+                Koleksi eksklusif karya seni dan otomotif premium dalam resolusi Ultra HD.<br>
+                Di mana kemewahan bertemu dengan keindahan abadi.
+            </p>
+            <a href="#gallery" class="cta-button">Jelajahi Koleksi</a>
+        </div>
+
+        <div class="slideshow-indicators">
+            <div class="indicator active" onclick="manualChange(0)"></div>
+            <div class="indicator" onclick="manualChange(1)"></div>
+            <div class="indicator" onclick="manualChange(2)"></div>
+            <div class="indicator" onclick="manualChange(3)"></div>
+            <div class="indicator" onclick="manualChange(4)"></div>
+            <div class="indicator" onclick="manualChange(5)"></div>
+            <div class="indicator" onclick="manualChange(6)"></div>
+        </div>
+    </section>
+
+    <div class="gold-line"></div>
+
+    <!-- Filter Section -->
+    <section class="filter-section" id="gallery">
+        <h2 class="filter-title">Koleksi Eksklusif</h2>
+        <div class="filter-buttons">
+            <button class="filter-btn active" onclick="filterGallery('all')">Semua</button>
+            <button class="filter-btn" onclick="filterGallery('automotive')">Otomotif</button>
+            <button class="filter-btn" onclick="filterGallery('art')">Seni Mewah</button>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="gallery-section">
+        <div class="gallery-grid" id="galleryGrid">
+            <!-- 100 Items will be generated here -->
+        </div>
+    </section>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox">
+        <div class="lightbox-content">
+            <span class="lightbox-close" onclick="closeLightbox()">✕</span>
+            <span class="lightbox-nav prev" onclick="changeImage(-1)">‹</span>
+            <img class="lightbox-img" id="lightboxImg" src="" alt="">
+            <span class="lightbox-nav next" onclick="changeImage(1)">›</span>
+            <div class="lightbox-caption" id="lightboxCaption"></div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="footer-logo">QUPPA COLLECTION</div>
+        <div class="footer-text">
+            Kurator kemewahan dan keindahan<br>
+            Menampilkan yang terbaik dari dunia otomotif dan seni
+        </div>
+        
+        <div class="social-links">
+            <a href="https://www.instagram.com/synnrs.hl/" target="_blank">Instagram</a>
+            <a href="https://www.tiktok.com/@iniquppaa" target="_blank">TikTok</a>
+        </div>
+
+        <div class="contact-info">
+            <div class="contact-item"><span>IG:</span> @synnrs.hl</div>
+            <div class="contact-item"><span>TT:</span> @iniquppaa</div>
+        </div>
+        
+        <div class="copyright">© 2026 QUPPA COLLECTION. ALL RIGHTS RESERVED.</div>
+    </footer>
+
+    <script>
+        // Data Gallery: 100 items campuran Automotive dan Art
+        const galleryData = [
+            // Automotive (50 items)
+            { id: 1, category: 'automotive', title: 'Lamborghini Revuelto', src: 'https://images.unsplash.com/photo-1544636331-e26879cd4d9b?q=80&w=1200&auto=format&fit=crop' },
+            { id: 2, category: 'automotive', title: 'Ferrari SF90', src: 'https://images.unsplash.com/photo-1583121274602-3e2820c69888?q=80&w=1200&auto=format&fit=crop' },
+            { id: 3, category: 'automotive', title: 'Bugatti Chiron', src: 'https://images.unsplash.com/photo-1563720223185-11003d516935?q=80&w=1200&auto=format&fit=crop' },
+            { id: 4, category: 'automotive', title: 'Porsche 911 GT3', src: 'https://images.unsplash.com/photo-1503376763036-066120622c74?q=80&w=1200&auto=format&fit=crop' },
+            { id: 5, category: 'automotive', title: 'Aston Martin DB12', src: 'https://images.unsplash.com/photo-1566008885218-90abf9200ddb?q=80&w=1200&auto=format&fit=crop' },
+            { id: 6, category: 'automotive', title: 'Rolls Royce Spectre', src: 'https://images.unsplash.com/photo-1631295868223-63265b40d9e4?q=80&w=1200&auto=format&fit=crop' },
+            { id: 7, category: 'automotive', title: 'Bentley Continental GT', src: 'https://images.unsplash.com/photo-1552519507-da3b142c6e3d?q=80&w=1200&auto=format&fit=crop' },
+            { id: 8, category: 'automotive', title: 'Mercedes AMG GT', src: 'https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?q=80&w=1200&auto=format&fit=crop' },
+            { id: 9, category: 'automotive', title: 'BMW M4 Competition', src: 'https://images.unsplash.com/photo-1555215695-3004980adade?q=80&w=1200&auto=format&fit=crop' },
+            { id: 10, category: 'automotive', title: 'Audi R8 V10', src: 'https://images.unsplash.com/photo-1603584173870-7f23fdae1b7a?q=80&w=1200&auto=format&fit=crop' },
+            { id: 11, category: 'automotive', title: 'McLaren 750S', src: 'https://images.unsplash.com/photo-1542362567-b07e54358753?q=80&w=1200&auto=format&fit=crop' },
+            { id: 12, category: 'automotive', title: 'Maserati MC20', src: 'https://images.unsplash.com/photo-1617531653332-bd46c24f2068?q=80&w=1200&auto=format&fit=crop' },
+            { id: 13, category: 'automotive', title: 'Porsche Taycan', src: 'https://images.unsplash.com/photo-1617788138017-80ad40651399?q=80&w=1200&auto=format&fit=crop' },
+            { id: 14, category: 'automotive', title: 'Ferrari 296 GTB', src: 'https://images.unsplash.com/photo-1580274455191-1c62238fa333?q=80&w=1200&auto=format&fit=crop' },
+            { id: 15, category: 'automotive', title: 'Lamborghini Huracan', src: 'https://images.unsplash.com/photo-1519245659620-e859806a8d3b?q=80&w=1200&auto=format&fit=crop' },
+            { id: 16, category: 'automotive', title: 'Mercedes Maybach', src: 'https://images.unsplash.com/photo-1563720223185-11003d516935?q=80&w=1200&auto=format&fit=crop' },
+            { id: 17, category: 'automotive', title: 'Bentley Flying Spur', src: 'https://images.unsplash.com/photo-1553440569-bcc63803a83d?q=80&w=1200&auto=format&fit=crop' },
+            { id: 18, category: 'automotive', title: 'Rolls Royce Phantom', src: 'https://images.unsplash.com/photo-1566008885218-90abf9200ddb?q=80&w=1200&auto=format&fit=crop' },
+            { id: 19, category: 'automotive', title: 'Aston Martin Vantage', src: 'https://images.unsplash.com/photo-1605559911160-a3d95d213904?q=80&w=1200&auto=format&fit=crop' },
+            { id: 20, category: 'automotive', title: 'McLaren Artura', src: 'https://images.unsplash.com/photo-1626668893632-6f3d4466d22f?q=80&w=1200&auto=format&fit=crop' },
+            { id: 21, category: 'automotive', title: 'Porsche Panamera', src: 'https://images.unsplash.com/photo-1503376763036-066120622c74?q=80&w=1200&auto=format&fit=crop' },
+            { id: 22, category: 'automotive', title: 'Ferrari Roma', src: 'https://images.unsplash.com/photo-1580274455191-1c62238fa333?q=80&w=1200&auto=format&fit=crop' },
+            { id: 23, category: 'automotive', title: 'Lamborghini Urus', src: 'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?q=80&w=1200&auto=format&fit=crop' },
+            { id: 24, category: 'automotive', title: 'Mercedes G63 AMG', src: 'https://images.unsplash.com/photo-1520031441872-265e4ff70366?q=80&w=1200&auto=format&fit=crop' },
+            { id: 25, category: 'automotive', title: 'BMW i8 Roadster', src: 'https://images.unsplash.com/photo-1556189250-72ba95452da9?q=80&w=1200&auto=format&fit=crop' },
+            { id: 26, category: 'automotive', title: 'Audi RS7 Sportback', src: 'https://images.unsplash.com/photo-1603584173870-7f23fdae1b7a?q=80&w=1200&auto=format&fit=crop' },
+            { id: 27, category: 'automotive', title: 'Jaguar F-Type', src: 'https://images.unsplash.com/photo-1552519507-da3b142c6e3d?q=80&w=1200&auto=format&fit=crop' },
+            { id: 28, category: 'automotive', title: 'Range Rover SV', src: 'https://images.unsplash.com/photo-1606220838315-056192d5e927?q=80&w=1200&auto=format&fit=crop' },
+            { id: 29, category: 'automotive', title: 'Porsche 718 Cayman', src: 'https://images.unsplash.com/photo-1503376763036-066120622c74?q=80&w=1200&auto=format&fit=crop' },
+            { id: 30, category: 'automotive', title: 'Ferrari Daytona SP3', src: 'https://images.unsplash.com/photo-1580274455191-1c62238fa333?q=80&w=1200&auto=format&fit=crop' },
+            { id: 31, category: 'automotive', title: 'Lamborghini Countach', src: 'https://images.unsplash.com/photo-1544636331-e26879cd4d9b?q=80&w=1200&auto=format&fit=crop' },
+            { id: 32, category: 'automotive', title: 'Bugatti Mistral', src: 'https://images.unsplash.com/photo-1563720223185-11003d516935?q=80&w=1200&auto=format&fit=crop' },
+            { id: 33, category: 'automotive', title: 'Koenigsegg Jesko', src: 'https://images.unsplash.com/photo-1542362567-b07e54358753?q=80&w=1200&auto=format&fit=crop' },
+            { id: 34, category: 'automotive', title: 'Pagani Utopia', src: 'https://images.unsplash.com/photo-1617531653332-bd46c24f2068?q=80&w=1200&auto=format&fit=crop' },
+            { id: 35, category: 'automotive', title: 'Rimac Nevera', src: 'https://images.unsplash.com/photo-1617788138017-80ad40651399?q=80&w=1200&auto=format&fit=crop' },
+            { id: 36, category: 'automotive', title: 'Aston Martin Valhalla', src: 'https://images.unsplash.com/photo-1566008885218-90abf9200ddb?q=80&w=1200&auto=format&fit=crop' },
+            { id: 37, category: 'automotive', title: 'Mercedes SL63 AMG', src: 'https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?q=80&w=1200&auto=format&fit=crop' },
+            { id: 38, category: 'automotive', title: 'BMW M5 CS', src: 'https://images.unsplash.com/photo-1555215695-3004980adade?q=80&w=1200&auto=format&fit=crop' },
+            { id: 39, category: 'automotive', title: 'Audi e-tron GT', src: 'https://images.unsplash.com/photo-1603584173870-7f23fdae1b7a?q=80&w=1200&auto=format&fit=crop' },
+            { id: 40, category: 'automotive', title: 'Porsche 911 Turbo S', src: 'https://images.unsplash.com/photo-1503376763036-066120622c74?q=80&w=1200&auto=format&fit=crop' },
+            { id: 41, category: 'automotive', title: 'Ferrari 812 Competizione', src: 'https://images.unsplash.com/photo-1580274455191-1c62238fa333?q=80&w=1200&auto=format&fit=crop' },
+            { id: 42, category: 'automotive', title: 'Lamborghini Sterrato', src: 'https://images.unsplash.com/photo-1519245659620-e859806a8d3b?q=80&w=1200&auto=format&fit=crop' },
+            { id: 43, category: 'automotive', title: 'Rolls Royce Cullinan', src: 'https://images.unsplash.com/photo-1631295868223-63265b40d9e4?q=80&w=1200&auto=format&fit=crop' },
+            { id: 44, category: 'automotive', title: 'Bentley Mulliner Batur', src: 'https://images.unsplash.com/photo-1553440569-bcc63803a83d?q=80&w=1200&auto=format&fit=crop' },
+            { id: 45, category: 'automotive', title: 'McLaren Solus GT', src: 'https://images.unsplash.com/photo-1626668893632-6f3d4466d22f?q=80&w=1200&auto=format&fit=crop' },
+            { id: 46, category: 'automotive', title: 'Aston Martin Valkyrie', src: 'https://images.unsplash.com/photo-1605559911160-a3d95d213904?q=80&w=1200&auto=format&fit=crop' },
+            { id: 47, category: 'automotive', title: 'Mercedes AMG ONE', src: 'https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?q=80&w=1200&auto=format&fit=crop' },
+            { id: 48, category: 'automotive', title: 'Porsche Cayman GT4', src: 'https://images.unsplash.com/photo-1503376763036-066120622c74?q=80&w=1200&auto=format&fit=crop' },
+            { id: 49, category: 'automotive', title: 'Ferrari Monza SP2', src: 'https://images.unsplash.com/photo-1583121274602-3e2820c69888?q=80&w=1200&auto=format&fit=crop' },
+            { id: 50, category: 'automotive', title: 'Lamborghini Revuelto', src: 'https://images.unsplash.com/photo-1544636331-e26879cd4d9b?q=80&w=1200&auto=format&fit=crop' },
+            
+            // Art & Luxury (50 items)
+            { id: 51, category: 'art', title: 'The Gold Room', src: 'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?q=80&w=1200&auto=format&fit=crop' },
+            { id: 52, category: 'art', title: 'Abstract Gold Leaf', src: 'https://images.unsplash.com/photo-1578301978693-85fa9c0320b9?q=80&w=1200&auto=format&fit=crop' },
+            { id: 53, category: 'art', title: 'Luxury Interior', src: 'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?q=80&w=1200&auto=format&fit=crop' },
+            { id: 54, category: 'art', title: 'Golden Hour', src: 'https://images.unsplash.com/photo-1513519245088-0e12902e35c6?q=80&w=1200&auto=format&fit=crop' },
+            { id: 55, category: 'art', title: 'Marble Statue', src: 'https://images.unsplash.com/photo-1549813069-f4f3c55636f9?q=80&w=1200&auto=format&fit=crop' },
+            { id: 56, category: 'art', title: 'Crystal Chandelier', src: 'https://images.unsplash.com/photo-1540932296774-3ed6d23f9b58?q=80&w=1200&auto=format&fit=crop' },
+            { id: 57, category: 'art', title: 'Baroque Architecture', src: 'https://images.unsplash.com/photo-1564507592333-c60657eea523?q=80&w=1200&auto=format&fit=crop' },
+            { id: 58, category: 'art', title: 'Golden Textures', src: 'https://images.unsplash.com/photo-1550684848-fac1c5b4e853?q=80&w=1200&auto=format&fit=crop' },
+            { id: 59, category: 'art', title: 'Luxury Palace', src: 'https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?q=80&w=1200&auto=format&fit=crop' },
+            { id: 60, category: 'art', title: 'Art Deco Design', src: 'https://images.unsplash.com/photo-1486718448742-163732cd1544?q=80&w=1200&auto=format&fit=crop' },
+            { id: 61, category: 'art', title: 'Sculpture Collection', src: 'https://images.unsplash.com/photo-1577720643272-265f09367456?q=80&w=1200&auto=format&fit=crop' },
+            { id: 62, category: 'art', title: 'Golden Frame', src: 'https://images.unsplash.com/photo-1582555172866-f73bb12a2ab3?q=80&w=1200&auto=format&fit=crop' },
+            { id: 63, category: 'art', title: 'Renaissance Art', src: 'https://images.unsplash.com/photo-1577083639236-0f560d3d771c?q=80&w=1200&auto=format&fit=crop' },
+            { id: 64, category: 'art', title: 'Luxury Jewelry', src: 'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?q=80&w=1200&auto=format&fit=crop' },
+            { id: 65, category: 'art', title: 'Opulent Hallway', src: 'https://images.unsplash.com/photo-1600607686527-6fb886090705?q=80&w=1200&auto=format&fit=crop' },
+            { id: 66, category: 'art', title: 'Gold Bar Collection', src: 'https://images.unsplash.com/photo-1610375461246-83df859d849d?q=80&w=1200&auto=format&fit=crop' },
+            { id: 67, category: 'art', title: 'Classical Painting', src: 'https://images.unsplash.com/photo-1578926375605-eaf7559b94cf?q=80&w=1200&auto=format&fit=crop' },
+            { id: 68, category: 'art', title: 'Museum Interior', src: 'https://images.unsplash.com/photo-1566127444979-b3d2b654e3d7?q=80&w=1200&auto=format&fit=crop' },
+            { id: 69, category: 'art', title: 'Luxury Watch', src: 'https://images.unsplash.com/photo-1523170335258-f5ed11844a49?q=80&w=1200&auto=format&fit=crop' },
+            { id: 70, category: 'art', title: 'Crystal Glassware', src: 'https://images.unsplash.com/photo-1564399580075-5dfe19c205f3?q=80&w=1200&auto=format&fit=crop' },
+            { id: 71, category: 'art', title: 'Golden Architecture', src: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1200&auto=format&fit=crop' },
+            { id: 72, category: 'art', title: 'Vintage Art', src: 'https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?q=80&w=1200&auto=format&fit=crop' },
+            { id: 73, category: 'art', title: 'Luxury Penthouse', src: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&w=1200&auto=format&fit=crop' },
+            { id: 74, category: 'art', title: 'Canvas Texture', src: 'https://images.unsplash.com/photo-1513364776144-60967b0f800f?q=80&w=1200&auto=format&fit=crop' },
+            { id: 75, category: 'art', title: 'Bronze Sculpture', src: 'https://images.unsplash.com/photo-1553659971-f01207815844?q=80&w=1200&auto=format&fit=crop' },
+            { id: 76, category: 'art', title: 'Royal Interior', src: 'https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?q=80&w=1200&auto=format&fit=crop' },
+            { id: 77, category: 'art', title: 'Abstract Luxury', src: 'https://images.unsplash.com/photo-1549490349-8643362247b5?q=80&w=1200&auto=format&fit=crop' },
+            { id: 78, category: 'art', title: 'Golden Statue', src: 'https://images.unsplash.com/photo-1569388330292-7a6a84165c6c?q=80&w=1200&auto=format&fit=crop' },
+            { id: 79, category: 'art', title: 'Porcelain Art', src: 'https://images.unsplash.com/photo-1578749556920-d11f62d43fb8?q=80&w=1200&auto=format&fit=crop' },
+            { id: 80, category: 'art', title: 'Luxury Stairs', src: 'https://images.unsplash.com/photo-1600566752355-35792bedcfea?q=80&w=1200&auto=format&fit=crop' },
+            { id: 81, category: 'art', title: 'Gold Texture', src: 'https://images.unsplash.com/photo-1508500709478-37a0e8d6603c?q=80&w=1200&auto=format&fit=crop' },
+            { id: 82, category: 'art', title: 'Art Gallery', src: 'https://images.unsplash.com/photo-1594732832278-abd644401426?q=80&w=1200&auto=format&fit=crop' },
+            { id: 83, category: 'art', title: 'Velvet Furniture', src: 'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?q=80&w=1200&auto=format&fit=crop' },
+            { id: 84, category: 'art', title: 'Golden Mirror', src: 'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?q=80&w=1200&auto=format&fit=crop' },
+            { id: 85, category: 'art', title: 'Classic Portrait', src: 'https://images.unsplash.com/photo-1576506542790-51244b486a6b?q=80&w=1200&auto=format&fit=crop' },
+            { id: 86, category: 'art', title: 'Marble Interior', src: 'https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?q=80&w=1200&auto=format&fit=crop' },
+            { id: 87, category: 'art', title: 'Art Exhibition', src: 'https://images.unsplash.com/photo-1590544848371-297c8a9f22b9?q=80&w=1200&auto=format&fit=crop' },
+            { id: 88, category: 'art', title: 'Luxury Bedroom', src: 'https://images.unsplash.com/photo-1616594039964-40891a909d99?q=80&w=1200&auto=format&fit=crop' },
+            { id: 89, category: 'art', title: 'Golden Vase', src: 'https://images.unsplash.com/photo-1578500494198-246f612d3b3d?q=80&w=1200&auto=format&fit=crop' },
+            { id: 90, category: 'art', title: 'Modern Sculpture', src: 'https://images.unsplash.com/photo-1561214115-f2f134cc4912?q=80&w=1200&auto=format&fit=crop' },
+            { id: 91, category: 'art', title: 'Vintage Clock', src: 'https://images.unsplash.com/photo-1563861826100-9cb868fdbe1c?q=80&w=1200&auto=format&fit=crop' },
+            { id: 92, category: 'art', title: 'Luxury Living', src: 'https://images.unsplash.com/photo-1600210491892-03d54c0aaf87?q=80&w=1200&auto=format&fit=crop' },
+            { id: 93, category: 'art', title: 'Gold Embellishment', src: 'https://images.unsplash.com/photo-1608501821300-4f99e58bba77?q=80&w=1200&auto=format&fit=crop' },
+            { id: 94, category: 'art', title: 'Classical Architecture', src: 'https://images.unsplash.com/photo-1599619585752-c31de4e98e7f?q=80&w=1200&auto=format&fit=crop' },
+            { id: 95, category: 'art', title: 'Diamond Light', src: 'https://images.unsplash.com/photo-1617038260897-41a1f14a8ca0?q=80&w=1200&auto=format&fit=crop' },
+            { id: 96, category: 'art', title: 'Royalty Art', src: 'https://images.unsplash.com/photo-1580136608260-4eb11f4b64fe?q=80&w=1200&auto=format&fit=crop' },
+            { id: 97, category: 'art', title: 'Luxury Dining', src: 'https://images.unsplash.com/photo-1617806118233-18e1de247200?q=80&w=1200&auto=format&fit=crop' },
+            { id: 98, category: 'art', title: 'Golden Pattern', src: 'https://images.unsplash.com/photo-1558591710-4b4a1ae0f04d?q=80&w=1200&auto=format&fit=crop' },
+            { id: 99, category: 'art', title: 'Museum Hall', src: 'https://images.unsplash.com/photo-1566127444979-b3d2b654e3d7?q=80&w=1200&auto=format&fit=crop' },
+            { id: 100, category: 'art', title: 'Premier Collection', src: 'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?q=80&w=1200&auto=format&fit=crop' }
+        ];
+
+        let currentImageIndex = 0;
+        let currentFilteredData = [...galleryData];
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.hero-bg');
+        const indicators = document.querySelectorAll('.indicator');
+        let slideInterval;
+
+        // Initialize Gallery
+        function initGallery() {
+            const grid = document.getElementById('galleryGrid');
+            grid.innerHTML = '';
+            
+            galleryData.forEach((item, index) => {
+                const div = document.createElement('div');
+                div.className = `gallery-item ${item.category}`;
+                div.style.animationDelay = `${index * 0.05}s`;
+                div.innerHTML = `
+                    <img src="${item.src}" alt="${item.title}" loading="lazy">
+                    <span class="item-number">#${String(item.id).padStart(3, '0')}</span>
+                    <div class="overlay">
+                        <div class="item-category">${item.category === 'automotive' ? 'Otomotif' : 'Seni Mewah'}</div>
+                        <div class="item-title">${item.title}</div>
+                    </div>
+                `;
+                div.onclick = () => openLightbox(index);
+                grid.appendChild(div);
+            });
+        }
+
+        // Filter Function
+        function filterGallery(category) {
+            const buttons = document.querySelectorAll('.filter-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            const grid = document.getElementById('galleryGrid');
+            grid.innerHTML = '';
+            
+            currentFilteredData = category === 'all' 
+                ? [...galleryData] 
+                : galleryData.filter(item => item.category === category);
+            
+            currentFilteredData.forEach((item, index) => {
+                const div = document.createElement('div');
+                div.className = `gallery-item ${item.category}`;
+                div.innerHTML = `
+                    <img src="${item.src}" alt="${item.title}" loading="lazy">
+                    <span class="item-number">#${String(item.id).padStart(3, '0')}</span>
+                    <div class="overlay">
+                        <div class="item-category">${item.category === 'automotive' ? 'Otomotif' : 'Seni Mewah'}</div>
+                        <div class="item-title">${item.title}</div>
+                    </div>
+                `;
+                div.onclick = () => openLightbox(index);
+                grid.appendChild(div);
+            });
+        }
+
+        // Lightbox Functions
+        function openLightbox(index) {
+            currentImageIndex = index;
+            const lightbox = document.getElementById('lightbox');
+            const img = document.getElementById('lightboxImg');
+            const caption = document.getElementById('lightboxCaption');
+            
+            img.src = currentFilteredData[index].src;
+            caption.textContent = `${currentFilteredData[index].title} — ${currentFilteredData[index].category === 'automotive' ? 'Otomotif' : 'Seni Mewah'}`;
+            
+            lightbox.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            const lightbox = document.getElementById('lightbox');
+            lightbox.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        function changeImage(direction) {
+            currentImageIndex += direction;
+            if (currentImageIndex < 0) currentImageIndex = currentFilteredData.length - 1;
+            if (currentImageIndex >= currentFilteredData.length) currentImageIndex = 0;
+            
+            const img = document.getElementById('lightboxImg');
+            const caption = document.getElementById('lightboxCaption');
+            
+            img.style.opacity = '0';
+            setTimeout(() => {
+                img.src = currentFilteredData[currentImageIndex].src;
+                caption.textContent = `${currentFilteredData[currentImageIndex].title} — ${currentFilteredData[currentImageIndex].category === 'automotive' ? 'Otomotif' : 'Seni Mewah'}`;
+                img.style.opacity = '1';
+            }, 200);
+        }
+
+        // Slideshow Functions
+        function showSlide(index) {
+            slides.forEach((slide, i) => {
+                slide.classList.remove('active');
+                indicators[i].classList.remove('active');
+            });
+            slides[index].classList.add('active');
+            indicators[index].classList.add('active');
+            currentSlide = index;
+        }
+
+        function nextSlide() {
+            let next = (currentSlide + 1) % slides.length;
+            showSlide(next);
+        }
+
+        function manualChange(index) {
+            clearInterval(slideInterval);
+            showSlide(index);
+            slideInterval = setInterval(nextSlide, 6000);
+        }
+
+        // Start Slideshow
+        slideInterval = setInterval(nextSlide, 6000);
+
+        // Scroll Effect Header
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Custom Cursor
+        const cursor = document.querySelector('.cursor');
+        const cursorFollower = document.querySelector('.cursor-follower');
+
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+            
+            setTimeout(() => {
+                cursorFollower.style.left = e.clientX + 'px';
+                cursorFollower.style.top = e.clientY + 'px';
+            }, 100);
+        });
+
+        document.addEventListener('mousedown', () => {
+            cursor.style.transform = 'scale(0.8)';
+            cursorFollower.style.transform = 'scale(1.2)';
+        });
+
+        document.addEventListener('mouseup', () => {
+            cursor.style.transform = 'scale(1)';
+            cursorFollower.style.transform = 'scale(1)';
+        });
+
+        // Keyboard Navigation
+        document.addEventListener('keydown', (e) => {
+            if (!document.getElementById('lightbox').classList.contains('active')) return;
+            
+            if (e.key === 'Escape') closeLightbox();
+            if (e.key === 'ArrowLeft') changeImage(-1);
+            if (e.key === 'ArrowRight') changeImage(1);
+        });
+
+        // Initialize
+        initGallery();
+    </script>
+</body>
+</html>
